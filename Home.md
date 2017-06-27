@@ -5,7 +5,7 @@ In the channel, an elastic flap is fixed to the floor.
 This flap oscillates due to the fluid pressure building up on its surface.
 The setup is shown schematically here:
 
-*** Add Image here ***
+[[images/geometry.png]]
 
 Although this test case is two-dimensional, we use a three-dimensional simulation with a constant width in y-direction.
 The fluid flow is simulated by solving the compressible Navier- Stokes equations for laminar viscous flow.
