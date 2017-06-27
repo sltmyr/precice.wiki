@@ -23,8 +23,8 @@ PRECICE_USAGE= YES
 PRECICE_VERBOSITYLEVEL_HIGH= NO
 %
 % Name of the preCICE configuration file 
-%(and path, if it is not located in the same directory as the SU2 configuration file)
-% default: precice.xml
+%(and path, if it is not located in the same directory 
+%as the SU2 configuration file) - default: precice.xml
 PRECICE_CONFIG_FILENAME= ../precice-config.xml
 %
 PRECICE_LOADRAMPING= NO
