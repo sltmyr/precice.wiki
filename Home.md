@@ -35,7 +35,7 @@ fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
 ## Step 2: Setup 
 
-* SU2
+* [fluid simulation with SU2](https://github.com/sltmyr/precice/wiki/SU2-setup)
 * CalculiX
 * preCICE
 
