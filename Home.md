@@ -23,13 +23,13 @@ fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
 [SU2 website](http://su2.stanford.edu/)
 
-## Step 1: Build
+## Step 1: install required software
 
-* preCICE
-* SU2
-* SU2 adapter
-* CalculiX
-* CalculiX adapter
+* [preCICE](https://github.com/precice/precice/wiki/Building)
+* [SU2](https://github.com/su2code/SU2/wiki/Installation)
+* [SU2 adapter](https://github.com/precice/su2-adapter)
+* [CalculiX](http://www.dhondt.de/)
+* [CalculiX adapter](https://github.com/precice/calculix-adapter)
 
 ## Step 2: Setup 
 
