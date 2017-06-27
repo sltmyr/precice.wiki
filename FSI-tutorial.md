@@ -1,6 +1,9 @@
 # Tutorial for a coupled Fluid- Structure Interaction (FSI) simulation
 ## Setup
-We model a solid flap with fluid flowing around it
+We model a compressible fluid flowing through a channel. 
+In the channel, an elastic flap is fixed to the floor.
+This flap oscillates due to the fluid pressure building up on its surface.
+The setup is shown schematically here:
 
 more setup stuff + picture ...
 
