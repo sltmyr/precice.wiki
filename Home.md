@@ -1,4 +1,4 @@
-# Tutorial for a coupled Fluid- Structure Interaction (FSI) simulation
+# Tutorial for a coupled fluid- structure interaction (FSI) simulation
 ## Case setup
 We model a compressible fluid flowing through a channel. 
 In the channel, an elastic flap is fixed to the floor.
