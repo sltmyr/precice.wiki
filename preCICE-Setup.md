@@ -4,7 +4,7 @@ preCICE is set up via a `precice-config.xml` file.
 It contains all the settings preCICE needs to run the coupled simulation.
 For example, we need to specify the participants of the simulation, and if the coupling should be done implicitly or explicitly.
 The configuration for the test case takes the following form:
-```
+```xml
 <?xml version="1.0" encoding='UTF-8'?>
 
 <precice-configuration>
