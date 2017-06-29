@@ -39,7 +39,7 @@ fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
 ## Step 3: simulate
 
-[Simulation](https://github.com/sltmyr/precice/wiki/Simulation)
+[coupled Simulation](https://github.com/sltmyr/precice/wiki/Simulation)
 
 ## Step 4: visualize results
 
