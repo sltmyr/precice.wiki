@@ -10,7 +10,8 @@ The CalculiX simulation is started by the following command:
 ```
 ./ccx_preCICE -i flap -precice-participant CalculiX
 ```
-and we see this output
+and we see this output while CalculiX waits for SU2 to start
+
 [[images/calculixWaiting.png]]
 
 
