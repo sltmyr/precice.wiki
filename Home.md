@@ -14,16 +14,16 @@ More on the definition of the case and its parameters can be found in
 [Rusch2016](https://www5.in.tum.de/pub/Rusch2016_BA.pdf).
 
 ## Used Solvers
-flap deformation: **CalculiX**, a free three-dimensional finite element solver
+Flap deformation: **CalculiX**, a free three-dimensional finite element solver
 
 [CalculiX website](http://www.calculix.de/)
 
 
-fluid flow: **SU2**, an open source  CFD solver developed at Stanford
+Fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
 [SU2 website](http://su2.stanford.edu/)
 
-## Step 1: install required software
+## Step 1: Install required software
 
 * [preCICE](https://github.com/precice/precice/wiki/Building)
 * [SU2](https://github.com/su2code/SU2/wiki/Installation)
@@ -31,17 +31,17 @@ fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 * [CalculiX](http://www.dhondt.de/)
 * [CalculiX adapter](https://github.com/precice/calculix-adapter)
 
-## Step 2: setup solvers 
+## Step 2: Setup solvers 
 
-* [fluid simulation with SU2](https://github.com/sltmyr/precice/wiki/SU2-setup)
+* [Fluid simulation with SU2](https://github.com/sltmyr/precice/wiki/SU2-setup)
 * [FEM simulation with CalculiX](https://github.com/sltmyr/precice/wiki/CalculiX-setup)
-* [coupled simulation with preCICE](https://github.com/sltmyr/precice/wiki/preCICE-Setup)
+* [Coupled simulation with preCICE](https://github.com/sltmyr/precice/wiki/preCICE-Setup)
 
-## Step 3: simulate
+## Step 3: Simulate
 
-[coupled Simulation](https://github.com/sltmyr/precice/wiki/Simulation)
+[Coupled simulation](https://github.com/sltmyr/precice/wiki/Simulation)
 
-## Step 4: visualize results
+## Step 4: Visualize results
 
 *** LINK TO VISUALIZATION PAGE***
 
