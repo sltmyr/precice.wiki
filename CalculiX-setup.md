@@ -1,5 +1,4 @@
 # Setup of FEM simulation with CalculiX
-***smth about the setup of CalculiX***
 After installing and configuring CalculiX as described in .... we can run the coupled simulation with it. 
 For this purpose, meshes and configuration files must be placed in the working directory. In the following we describe the meshes and configuration files used for our example.
 
