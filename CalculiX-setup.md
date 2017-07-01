@@ -3,8 +3,24 @@
 After installing and configuring CalculiX as described in .... we can run the coupled simulation with it. 
 For this purpose, meshes and configuration files must be placed in the working directory. In the following we describe the meshes and configuration files used for our example.
 
-Mesh files include 'all.msh', 'fix1.nam', 'fix2.nam', 'fix3.nam' and 'interface.nam'. The real mesh that includes coordinates of nodes and definitions of elements is placed in is contained  
- solver we need meshes and two configuration files in our working directory. The first configuration file 'config.yml' is used to for for coupling with precise and solver following files are required: confi
+Mesh files include 'all.msh', 'fix1.nam', 'fix2.nam', 'fix3.nam' and 'interface.nam'. The real mesh that includes coordinates of nodes and definitions of elements is described in 'all.msh'. Files 'fix_.nam' are used to simplify definition of boundary conditions and contain indices of boundary nodes. Finally, 'interface.nam' lists the indices of all points that lie on the surface of the solid that is exposed to the fluid flow. At these nodes we will the data is exchanged between both solvers in order to run a coupled simulation.
+
+
+The first configuration file 'config.yml' is used to couple CalculiX with precise as described in ... . It has the following form:
+
+```
+participants:
+
+    Calculix:
+        interfaces:
+        - nodes-mesh: Calculix_Mesh
+          patch: interface
+          read-data: [Forces0]
+          write-data: [DisplacementDeltas0]
+
+precice-config-file: ../precice-config.xml
+```
+Here we briefly mention the options for coupling with precise and solver following files are required: confi
 
 For running a simulation with SU2, all we need are configuration and mesh files in our working directory.
 Simple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
