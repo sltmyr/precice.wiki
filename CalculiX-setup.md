@@ -51,3 +51,4 @@ The second file, `flap.inp`, is used to configure the CalculiX solver:
  S, E
 *END STEP
 ``` 
+The content of this file barely differs from the configuration files that are used in CalculiX for FEM simulations without coupling. Here we only mention the parts that are significant for coupling by preCICE. 
