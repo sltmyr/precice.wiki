@@ -3,11 +3,11 @@
 After installing and configuring CalculiX as described in .... we can run the coupled simulation with it. 
 For this purpose, meshes and configuration files must be placed in the working directory. In the following we describe the meshes and configuration files used for our example.
 
-Mesh files include 'all.msh', 'fix1.nam', 'fix2.nam', 'fix3.nam' and 'interface.nam'. The real mesh that includes coordinates of nodes and definitions of elements is described in 'all.msh'. Files 'fix_.nam' are used to simplify definition of boundary conditions and contain indices of boundary nodes. Finally, 'interface.nam' lists the indices of all points that lie on the surface of the solid that is exposed to the fluid flow. At these nodes we will the data is exchanged between both solvers in order to run a coupled simulation.
+Mesh files include `all.msh`, `fix1.nam`, `fix2.nam`, `fix3.nam` and `interface.nam`. The real mesh that includes coordinates of nodes and definitions of elements is described in `all.msh`. Files `fix_.nam` are used to simplify definition of boundary conditions and contain indices of boundary nodes. Finally, `interface.nam` lists the indices of all points that lie on the surface of the solid that is exposed to the fluid flow. At these nodes we the data is exchanged between both solvers in order to run a coupled simulation.
 
+The configuration files are describe in in detail. Here we show and summarize their content.
 
-The first configuration file 'config.yml' is used to couple CalculiX with precise as described in ... . It has the following form:
-
+The first configuration file, `config.yml`, is used as preCICE adapter for CalculiX:
 ```
 participants:
 
@@ -20,42 +20,34 @@ participants:
 
 precice-config-file: ../precice-config.xml
 ```
-Here we briefly mention the options for coupling with precise and solver following files are required: confi
+For the example we need only one participating instance of CalculiX, as there is only solid object. We define a single exchange interface with the name "Calcilix_Mesh" and nodes provided in the set "interface" (the set is defined in the corresponding file `interface.nam`). Finally, for the example of fluid-structure interaction CalculiX reads forces as input (read-data specification) and outputs the resulting displacements (write-data). Note that the names of participant, nodes-mesh, read- and write-data must match the names in `precice-config.xml` file, the path to which is provided in the last line. `precice-config.xml` is described in ....
 
-For running a simulation with SU2, all we need are configuration and mesh files in our working directory.
-Simple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
-
-Before running the coupled simulation, we first run a single physics -- not coupled -- fluid simulation to get a good initial velocity field.
-The configuration file  `su2_config_Flap_startSolution.cfg` describes the solver settings and tells the solver to use the mesh file `3DFlapGeoCoarse.su2`.
-The not coupled simulation is then started via 
-
-`./SU2_CFD su2_config_Flap_startSolution.cfg`.
-
-If the [installation step](https://github.com/sltmyr/precice/wiki/Home) was successful, we get several output files, one of which is ` restart_flow_00498.dat`.
-This contains the velocity field at the end of our initial simulation and is used to start the coupled simulation.
-
-For the coupled simulation, the configuration is set in `su2_config_Flap_FSISolution.cfg `.
-In the beginning of this file, we need to define the following preCICE configuration settings:
+The second file, `flap.inp`, is used to configure the CalculiX solver:
 ```
-% ------------- PRECICE PROBLEM DEFINITION ------------%
-%
-% Using preCICE for FSI simulation (YES, NO) - default: NO
-PRECICE_USAGE= YES
-%
-PRECICE_VERBOSITYLEVEL_HIGH= NO
-%
-% Name of the preCICE configuration file 
-%(and path, if it is not located in the same directory as the SU2 
-% configuration file) - default: precice.xml
-PRECICE_CONFIG_FILENAME= ../precice-config.xml
-%
-PRECICE_LOADRAMPING= NO
-%
-PRECICE_LOADRAMPING_DURATION= 100
-%
-PRECICE_WETSURFACE_MARKER_NAME= wetSurface
-%
-PRECICE_NUMBER_OF_WETSURFACES= 1
-```
-
-All other settings are used for the SU2 problem setup and are similar to the not coupled simulation.
+*INCLUDE, INPUT=all.msh
+*INCLUDE, INPUT=fix1.nam
+*INCLUDE, INPUT=fix2.nam
+*INCLUDE, INPUT=fix3.nam
+*INCLUDE, INPUT=interface.nam
+*MATERIAL, Name=EL
+*ELASTIC
+ 100000000, 0.3
+*DENSITY
+ 10000.0
+*SOLID SECTION, Elset=Eall, Material=EL
+*STEP, NLGEOM, INC=1000000
+*DYNAMIC
+0.01, 5.0
+*BOUNDARY
+ Nfix1, 3, 3, 0
+ Nfix2, 1, 1, 0
+ Nfix2, 3, 3, 0
+ Nfix3, 1, 3, 0
+*CLOAD
+ Ninterface, 1, 0.0
+*NODE FILE
+ U
+*EL FILE
+ S, E
+*END STEP
+``` 
