@@ -50,3 +50,9 @@ The second file, `flap.inp`, is used to configure the CalculiX solver:
 *END STEP
 ``` 
 The content of this file barely differs from the configuration files that are used in CalculiX for FEM simulations without coupling. Note that, as mentioned in the description of [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can only couple the non-linear CalculiX solver (keyword "NLGEOM") and have to provide artificial load of zero magnitude at the interface nodes ("CLOAD") to initialize the data structure used by CalculiX.
+
+Finally, we can run the adapted version of CalculiX solver by typing:
+```
+./ccx_preCICE -i flap -precice-participant CalculiX
+```
+Here -i is used to specify the configuration file for CalculiX (`flap.inp`), and the name provided to -precice-participant must match the name defined in `config.yml`.
