@@ -1,16 +1,16 @@
 # Setup of the fluid simulation with SU2
 
-To run a simulation with SU2, we need configuration files `su2_config_Flap_startSolution.cfg` and `su2_config_Flap_FSISolution.cfg ` as well as one of the meshes `3DFlapGeoCoarse.su2` or `3DFlapGeoFine.su2` inside of the working directory. 
+To run a simulation with SU2, we need configuration files `su2_config_Flap_startSolution.cfg` and `su2_config_Flap_FSISolution.cfg ` as well as one of the meshes `3DFlapGeoCoarse.su2` or `3DFlapGeoFine.su2`. 
 
-In this tutorial we use the coarser mesh from `3DFlapGeoCoarse.su2` and mention only the part of the configuration file that is used for coupling SU2 with preCICE. Detailed discussion of general configuration files and several simple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
+In this tutorial we use the coarser mesh from `3DFlapGeoCoarse.su2` and limit our discussion to the part of the configuration file that is used for coupling SU2 with preCICE. Detailed discussion of general configuration files and several simple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
 
-Before running the coupled simulation, we first run a single physics -- not coupled -- fluid simulation to get a good initial velocity field.
-The configuration file  `su2_config_Flap_startSolution.cfg` describes the solver settings and tells the solver to use the mesh file `3DFlapGeoCoarse.su2`.
-The not coupled simulation is then started via 
+Before starting the coupled simulation, we run a single physics -- not coupled -- fluid simulation to get a good initial velocity field.
+The corresponding configuration file `su2_config_Flap_startSolution.cfg` describes the solver settings for our example and specifies the mesh file `3DFlapGeoCoarse.su2`. 
+The uncoupled simulation is then started via 
 
 `./SU2_CFD su2_config_Flap_startSolution.cfg`.
 
-If the [installation step](https://github.com/sltmyr/precice/wiki/Home) was successful, we get several output files, one of which is ` restart_flow_00498.dat`.
+If the [installation step](https://github.com/sltmyr/precice/wiki/Home) was successful, we get several output files `restart_flow__.dat`, which contain the velocity field at various time moments and can be used to  one of which is `restart_flow_00498.dat`.
 This contains the velocity field at the end of our initial simulation and is used to start the coupled simulation.
 
 For the coupled simulation, the configuration is set in `su2_config_Flap_FSISolution.cfg`.
