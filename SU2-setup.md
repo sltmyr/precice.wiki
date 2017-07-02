@@ -5,7 +5,7 @@ To run a simulation with SU2, we need configuration files `su2_config_Flap_start
 In this tutorial we use the coarser mesh from `3DFlapGeoCoarse.su2` and limit our discussion to the part of the configuration file that is used for coupling SU2 with preCICE. Detailed discussion of general configuration files and several simple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
 
 Before starting the coupled simulation, we run a single physics -- not coupled -- fluid simulation to get a good initial velocity field.
-The corresponding configuration file `su2_config_Flap_startSolution.cfg` describes the solver settings for our example. In particular, we specify the type of our problem (compressible laminar Navier-Stokes equations), boundary conditions, numerical properties of the method and input mesh file `3DFlapGeoCoarse.su2`.
+The corresponding configuration file `su2_config_Flap_startSolution.cfg` describes the solver settings for our example. In particular, we specify the type of our problem (compressible laminar Navier-Stokes equations), boundary conditions, output options, numerical properties of the CFD method and input mesh file `3DFlapGeoCoarse.su2`.
 The uncoupled simulation is then started via 
 
 `./SU2_CFD su2_config_Flap_startSolution.cfg`.
