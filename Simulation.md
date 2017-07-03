@@ -10,11 +10,14 @@ The CalculiX simulation is started by the following command:
 ```
 ./ccx_preCICE -i flap -precice-participant CalculiX
 ```
-and we see this output
+and we see this output while CalculiX waits for SU2 to start
 
-*** picture of CalculiX output ***
+[[images/calculixWaiting.png]]
 
-If the output of the [initializing simulation]() is in our working directory, we can start SU2 by typing:
+
+If the output of the [initializing simulation]() is in our working directory, we can now start SU2 by typing:
 ```
 ./SU2_CFD su2_config_Flap_FSISolution.cfg
 ```
+
+and the coupled simulation starts to run.
