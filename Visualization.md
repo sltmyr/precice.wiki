@@ -1,7 +1,6 @@
 # Visualizing the results
 
 Both solvers and preCICE itself output .vtk files which can be visualized in [paraView](https://www.paraview.org/).
-Our tutorial produces results like this:
+The SU2 output of this tutorial looks like this:
 
-*** pictures of output ***
-
+[[images/coupledSol.png]]
