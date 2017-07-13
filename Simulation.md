@@ -8,18 +8,17 @@ The solver we start first will run until it needs to communicate with the other 
 The CalculiX simulation is started by the following command:
 
 ```
-./ccx_preCICE -i flap -precice-participant CalculiX
+ccx_preCICE -i flap -precice-participant Calculix
 ```
 
-Here -i is used to specify the configuration file for CalculiX (flap.inp), and the name provided to -precice-participant must match the name defined in config.yml.
+Here -i is used to specify the configuration file for CalculiX `flap.inp`, and the name provided to -precice-participant must match the name defined in config.yml.
 We see this output while CalculiX waits for SU2 to start
 
 [[images/calculixWaiting.png]]
 
-
-If the output of the [initializing simulation]() is in our working directory, we can now start SU2 by typing:
+We can now start SU2 in another terminal by typing:
 ```
-./SU2_CFD su2_config_Flap_FSISolution.cfg
+./SU2_CFD su2-config.cfg
 ```
 
 and the coupled simulation starts to run.
