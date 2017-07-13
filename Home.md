@@ -1,4 +1,4 @@
-# Tutorial for a coupled fluid- structure interaction (FSI) simulation
+# Tutorial for a coupled simulation with SU2 and CalculiX
 ## Case setup
 In the following tutorial we model a compressible fluid flowing through a channel. 
 In the channel, an elastic flap is fixed to the floor.
@@ -7,7 +7,7 @@ The setup is shown schematically here:
 
 [[images/geometry.png]]
 
-Although this test case is two-dimensional, we use a three-dimensional simulation with a constant width in y-direction.
+This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with a constant width and only one cell in y-direction.
 The fluid flow is simulated by solving the compressible Navier- Stokes equations for laminar viscous flow.
 A constant velocity profile is assumed on the input on the left of the channel and on the walls no-slip conditions are prescribed.
 More on the definition of the case and its parameters can be found in 
@@ -25,10 +25,19 @@ Fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
 ## Step 1: Install required software
 
-* [preCICE](https://github.com/precice/precice/wiki/Building)
-* [SU2](https://github.com/su2code/SU2/wiki/Installation)
+For simulating the described case, the following software is necessary:
+
+* [SU2](https://github.com/su2code/SU2/wiki/Installation): the CFD solver
+
+* [CalculiX](http://www.dhondt.de/): the FEM solver
+
+* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library
+
+After a successful installation of SU2, CalculiX, and preCICE, the following adapters need to be installed.
+They make the communication between the solvers and the coupling library possible.
+
 * [SU2 adapter](https://github.com/precice/su2-adapter)
-* [CalculiX](http://www.dhondt.de/)
+
 * [CalculiX adapter](https://github.com/precice/calculix-adapter)
 
 ## Step 2: Setup solvers 
