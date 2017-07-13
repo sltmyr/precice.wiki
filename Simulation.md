@@ -10,7 +10,9 @@ The CalculiX simulation is started by the following command:
 ```
 ./ccx_preCICE -i flap -precice-participant CalculiX
 ```
-and we see this output while CalculiX waits for SU2 to start
+
+Here -i is used to specify the configuration file for CalculiX (flap.inp), and the name provided to -precice-participant must match the name defined in config.yml.
+We see this output while CalculiX waits for SU2 to start
 
 [[images/calculixWaiting.png]]
 
